@@ -1,27 +1,81 @@
-# Group 13 - Case 13
+# Hospital Service Activation and Volume Optimization
 
-**Case title:** Hospital Service Activation and Volume
+**DS321 – Linear and Integer Programming | Group 13 | Case 13**
+Faculty of Computers and Artificial Intelligence, Cairo University
+Course instructor: Dr. Basma Mostafa Hassan
 
-## Members
+## Overview
 
-| Member | ID | WP |
-|---|---|---|
-|  |  | WP1 |
-|  |  | WP2 |
-|  |  | WP3 |
-|  |  | WP4 |
-|  |  | WP5 |
-|  |  | WP6 |
-|  |  | WP7 |
-| Nada Essam Hamed|20242371| WP8 |
-|  |  | WP9 |
-|  |  | WP10 |
+A community hospital is deciding which diagnostic services to run in a new wing, and at what weekly volume. The goal is to maximize total contribution after one-time opening charges.
 
-## Run the Python code
+- Services: MRI, CT, Ultrasound, X-ray, Laboratory
+- Volume is measured in blocks of 20 patients
+- An opened service handles 2 to 6 blocks
+- At most 3 services may be opened
 
-From the repository root, install the dependency and run the WP8 model:
+## Model
 
-```powershell
-py -m pip install -r requirements.txt
-py software/python/file_name.py
+`xᵢ` = number of blocks (integer), `yᵢ` = 1 if service *i* is opened (binary).
+
 ```
+Max Z = 16x1 + 21x2 + 35x3 + 27x4 + 17x5 - 7y1 - 11y2 - 6y3 - 7y4 - 11y5
+
+Clinical staff     x1 + 4x2 + 7x3 + 3x4 + 2x5 <= 45
+Equipment         7x1 + 4x2 +  x3 + 2x4 + 2x5 <= 56
+Operating budget   x1 + 4x2 + 3x3 +  x4 + 6x5 <= 53
+Maintenance       4x1 + 5x2 + 3x3 + 7x4 + 4x5 <= 61
+Patient flow      4x1 +  x2 + 2x3 + 6x4 + 7x5 <= 55
+Activation        2yi <= xi <= 6yi             (i = 1..5)
+Open services     y1 + y2 + y3 + y4 + y5 <= 3
+```
+
+## Optimal Solution
+
+| Service | Blocks | Patients per week |
+|---|---:|---:|
+| MRI | 5 | 100 |
+| Ultrasound | 4 | 80 |
+| X-ray | 4 | 80 |
+| CT, Laboratory | Not opened | 0 |
+
+- **Net contribution:** EGP 308 thousand
+- **LP relaxation bound:** EGP 318.41 thousand
+- **Integrality gap:** 3.27%
+
+## Repository Structure
+
+```
+.
+├── report/
+│   ├── sections/        # One file per work package
+│   └── figures/         # Graphs, trees, hand calculations
+└── software/
+    ├── python/          # PuLP scripts
+    └── tora/
+        ├── input/
+        ├── output/
+        └── screenshots/
+```
+
+## How to Run
+
+```bash
+pip install pulp==2.9.0
+cd software/python
+python wp8_case13_branch_and_bound.py
+```
+
+## Work Packages
+
+| WP | Topic | Member | ID |
+|---|---|---|---|
+| 1 | Narrative analysis and data extraction | | |
+| 2 | Mathematical formulation | | |
+| 3 | Graphical method | | |
+| 4 | Simplex method by hand | | |
+| 5 | Simplex in matrix form | | |
+| 6 | Duality | | |
+| 7 | Sensitivity and what-if analysis | | |
+| 8 | Branch and bound | Nada Essam Hamed | 20242371 | 
+| 9 | Software implementation and verification | | |
+| 10 | Recommendation and report editing | | |
