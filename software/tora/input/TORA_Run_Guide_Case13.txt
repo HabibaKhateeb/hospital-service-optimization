@@ -1,0 +1,40 @@
+DS321 - GROUP 13 - CASE 13
+WP8: TORA INTEGER PROGRAMMING / BRANCH AND BOUND
+
+TORA output included in this package:
+(Paths below are relative to the repository root.)
+- software/tora/output/Case13_TORA_BB_Report.pdf (3 pages)
+- software/tora/screenshots/tora 1.png
+- software/tora/screenshots/tora 2.png
+- software/tora/screenshots/tora 3.png
+
+To reproduce the model in TORA:
+1. Open TORA and choose the Integer Programming module.
+2. Create a maximization problem titled "Case 13".
+3. Set 10 decision variables and 16 constraints.
+4. Enter objective coefficients in this variable order:
+   x1,x2,x3,x4,x5,y1,y2,y3,y4,y5
+   16,21,35,27,17,-7,-11,-6,-7,-11
+5. Set variable bounds and types:
+   x1-x5: lower bound 0, upper bound 6, integer = Yes.
+   y1-y5: lower bound 0, upper bound 1, integer = Yes (binary by bounds).
+6. Enter the 16 constraints from software/tora/input/Case13_TORA_Input_Matrix_Reference.csv.
+   Rows 1-5 are resource limits.
+   Rows 6-10 are minimum-volume links xi - 2yi >= 0.
+   Rows 11-15 are maximum-volume links xi - 6yi <= 0.
+   Row 16 is y1+y2+y3+y4+y5 <= 3.
+7. Solve using Integer Programming Branch and Bound. Use User-guided B&B to inspect nodes and Automated B&B to verify the completed search.
+8. Export/print the original input and B&B report. The three-page TORA report already records the completed run and should be retained as the official software evidence.
+
+Variable mapping in the supplied TORA output:
+TORA x1-x5 = production x1-x5 (MRI, CT, Ultrasound, X-ray, Laboratory).
+TORA x6-x10 = opening y1-y5 (MRI, CT, Ultrasound, X-ray, Laboratory).
+
+Verified results in the TORA report:
+LP upper bound = 318.408333 thousand EGP (TORA displays 318.41).
+Best integer solution at N80 = 308.00 thousand EGP.
+Production x = (5,0,4,4,0).
+Opening y = (1,0,1,1,0).
+Best integer objective was verified by the TORA output.
+
+Note: The CSV is a manual-entry reference matrix, not a native TORA project save file.
