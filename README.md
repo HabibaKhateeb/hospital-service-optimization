@@ -15,19 +15,19 @@ A community hospital is deciding which diagnostic services to run in a new wing,
 
 ## Model
 
-\`xᵢ\` = number of blocks (integer), \`yᵢ\` = 1 if service *i* is opened (binary).
+`xᵢ` = number of blocks (integer), `yᵢ` = 1 if service *i* is opened (binary).
 
-\`\`\`
+```
 Max Z = 16x1 + 21x2 + 35x3 + 27x4 + 17x5 - 7y1 - 11y2 - 6y3 - 7y4 - 11y5
 
-Clinical staff x1 + 4x2 + 7x3 + 3x4 + 2x5 <= 45
-Equipment 7x1 + 4x2 + x3 + 2x4 + 2x5 <= 56
-Operating budget x1 + 4x2 + 3x3 + x4 + 6x5 <= 53
-Maintenance 4x1 + 5x2 + 3x3 + 7x4 + 4x5 <= 61
-Patient flow 4x1 + x2 + 2x3 + 6x4 + 7x5 <= 55
-Activation 2yi <= xi <= 6yi (i = 1..5)
-Open services y1 + y2 + y3 + y4 + y5 <= 3
-\`\`\`
+Clinical staff     x1 + 4x2 + 7x3 + 3x4 + 2x5 <= 45
+Equipment         7x1 + 4x2 +  x3 + 2x4 + 2x5 <= 56
+Operating budget   x1 + 4x2 + 3x3 +  x4 + 6x5 <= 53
+Maintenance       4x1 + 5x2 + 3x3 + 7x4 + 4x5 <= 61
+Patient flow      4x1 +  x2 + 2x3 + 6x4 + 7x5 <= 55
+Activation        2yi <= xi <= 6yi             (i = 1..5)
+Open services     y1 + y2 + y3 + y4 + y5 <= 3
+```
 
 ## Optimal Solution
 
@@ -44,33 +44,33 @@ Open services y1 + y2 + y3 + y4 + y5 <= 3
 
 ## Repository Structure
 
-\`\`\`
+```
 .
 ├── report/
-│ ├── sections/ # One file per work package
-│ └── figures/ # Graphs, trees, hand calculations
+│   ├── sections/        # One file per work package
+│   └── figures/         # Graphs, trees, hand calculations
 └── software/
- ├── python/ # PuLP scripts
- └── tora/
- ├── input/
- ├── output/
- └── screenshots/
-\`\`\`
+    ├── python/          # PuLP scripts
+    └── tora/
+        ├── input/
+        ├── output/
+        └── screenshots/
+```
 
 ## How to Run
 
-\`\`\`bash
+```bash
 pip install pulp==2.9.0
 cd software/python
 python wp8_case13_branch_and_bound.py
-\`\`\`
+```
 
 ## Work Packages
 
 | WP | Topic | Member | ID |
 |---|---|---|---|
 | 1 | Narrative analysis and data extraction | | |
-| 2 | Mathematical formulation | | |
+| 2 | Mathematical formulation |Mina Hany Atef |20240624 |
 | 3 | Graphical method | Habiba Hassan | 20242099 |
 | 4 | Simplex method by hand | | |
 | 5 | Simplex in matrix form | | |
