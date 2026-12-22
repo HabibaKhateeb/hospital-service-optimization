@@ -42,6 +42,14 @@ Open services     y1 + y2 + y3 + y4 + y5 <= 3
 - **LP relaxation bound:** EGP 318.41 thousand
 - **Integrality gap:** 3.27%
 
+## WP5 – Simplex method in matrix form (LP relaxation)
+
+- Report section: `report/sections/Group13_WP5_MatrixSimplex.docx`.
+- TORA screenshots: `software/tora/screenshots/WP5_TORA_*.png`.
+- TORA input file: `software/tora/input/WP5_case13_LP_relaxation.txt` (10 variables, 16 constraints, relaxation: 0 <= y <= 1).
+- Result: Z = 318.41 (LP relaxation); optimal basis found in TORA iteration 10.
+
+
 ## Repository Structure
 
 ```
@@ -73,7 +81,7 @@ python wp8_case13_branch_and_bound.py
 | 2 | Mathematical formulation |Mina Hany Atef |20240624 |
 | 3 | Graphical method | Habiba Hassan | 20242099 |
 | 4 | Simplex method by hand | | |
-| 5 | Simplex in matrix form | | |
+| 5 | Simplex in matrix form | Habiba Abd Allah | 20242101 |
 | 6 | Duality | Sama Nabil Abd Elsamed | 20240249 |
 | 7 | Sensitivity and what-if analysis | Salma Mohamed Zakaria | 20240239 |
 | 8 | Branch and bound | Nada Essam Hamed | 20242371 | 
