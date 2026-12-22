@@ -74,7 +74,7 @@ python wp8_case13_branch_and_bound.py
 | 3 | Graphical method | | |
 | 4 | Simplex method by hand | | |
 | 5 | Simplex in matrix form | | |
-| 6 | Duality | | |
+| 6 | Duality | Sama Nabil Abd Elsamed | 20240249 |
 | 7 | Sensitivity and what-if analysis | | |
 | 8 | Branch and bound | Nada Essam Hamed | 20242371 | 
 | 9 | Software implementation and verification | | |
