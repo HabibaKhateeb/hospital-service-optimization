@@ -70,7 +70,7 @@ python wp8_case13_branch_and_bound.py
 | WP | Topic | Member | ID |
 |---|---|---|---|
 | 1 | Narrative analysis and data extraction | | |
-| 2 | Mathematical formulation | | |
+| 2 | Mathematical formulation |Mina Hany Atef |20240624 |
 | 3 | Graphical method | | |
 | 4 | Simplex method by hand | | |
 | 5 | Simplex in matrix form | | |
